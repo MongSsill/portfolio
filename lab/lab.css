@@ -1115,3 +1115,470 @@ html:not(.js) .platform-panel::before { content: attr(aria-labelledby); display:
   .growth-link::before, .growth-track i { animation: none; }
   .growth-link:is(:hover, :focus-visible) .growth-track i { background: currentColor; }
 }
+
+/* ============================================================
+   19차 (테스트본): 특정 게임 표기 제거 · 게임 1·2 병렬 · 게임 3 영상 좌/사진 우 · 우측 목차 확대
+   ============================================================ */
+
+/* 우측 목차: 기본 글씨 약 1.5배, 호버 시 부드럽게 조금 더 확대 */
+@media (min-width: 1024px) {
+  .side-nav ol { gap: 6px; }
+  .side-nav a {
+    gap: 12px; padding: 8px 12px; border-radius: 10px;
+    font-size: 19px; line-height: 1.3;
+    transform-origin: right center;
+    transition: color .2s ease, background-color .2s ease, transform .25s cubic-bezier(.2, .7, .2, 1);
+  }
+  .side-nav a:hover, .side-nav a:focus-visible { transform: scale(1.1); }
+  .side-nav .dot { width: 8px; height: 8px; }
+  .side-nav .num { font-size: 15px; }
+}
+/* 라벨이 항상 보이는 1280~1399px 폭에서 본문과 겹치지 않도록 목차 폭만큼 오른쪽 여백 확보 (1400px~는 여백이 충분함) */
+@media (min-width: 1280px) and (max-width: 1399.98px) {
+  main > .section, .dark-block .section, body > .wrap { padding-right: 80px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-nav a:hover, .side-nav a:focus-visible { transform: none; }
+}
+
+/* 박스 밖 문장: 단어를 끊지 않고, 마지막 줄이 짧게 남지 않도록 줄 균형 */
+#ai-game .section-label .desc, .fg-pitch, .ai-card .info > p, .fg-text > p { word-break: keep-all; overflow-wrap: anywhere; text-wrap: pretty; }
+.ai-card .info > p, .fg-text > p { text-wrap: balance; }
+
+/* 게임 3: 영상 왼쪽, 사진(합동 필살기 · 인게임) 오른쪽 세로 쌓기 */
+.fg-media { display: grid; gap: 12px; }
+@media (min-width: 901px) {
+  .fg-media { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: stretch; }
+  .fg-media .demo-player { aspect-ratio: auto; min-height: 0; height: 100%; }
+  .fg-media .fg-visual { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .fg-media .chain-carousel { align-self: stretch; }
+}
+
+/* 게임 1·2: 좌우 병렬(2열). 서브그리드로 미디어·제목·설명·박스·버튼·하단 줄을 서로 같은 높이로 맞춤 */
+.ai-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+@media (min-width: 901px) {
+  .ai-pair .ai-card, .ai-pair .ai-card.portrait {
+    grid-template-columns: minmax(0, 1fr); grid-row: span 8; grid-template-rows: subgrid;
+    row-gap: 0; align-items: start; align-content: start;
+  }
+  .ai-pair .ai-card .info { display: contents; }
+  .ai-pair .ai-card .shots { container-type: inline-size; margin-bottom: 20px; }
+  /* 게임 1 세로 미디어 높이를 게임 2(영상 + 2장 사진) 높이에 맞춤 */
+  .ai-pair .road-carousel { --road-height: calc(100cqw - 18px); }
+  .ai-pair .ai-card .kicker { margin: 0 0 6px; }
+  .ai-pair .ai-card h3 { margin: 0 0 12px; }
+  .ai-pair .ai-card .info > p { margin: 0 0 10px; }
+  .ai-pair .ai-card .split { margin: 4px 0 4px; align-self: start; }
+  .ai-pair .ai-card .actions { margin-top: 12px; }
+  .ai-pair .ai-card .note { margin: 8px 0 0; }
+}
+@media (max-width: 900px) {
+  .ai-pair { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* 19차 수정 3(조정): AI로 만든 게임 섹션은 제목·설명·미디어가 같은 넓은 컨테이너를 씀.
+   섹션 내용 전체를 약 80vw(최대 1320px)로 넓혀 제목의 왼쪽 시작선과 미디어 왼쪽 끝을 일치시킴. 설명글 줄 길이는 46em 유지.
+   화면 가운데를 기준으로 잡되 오른쪽은 우측 목차 앞에서 멈추고, 왼쪽은 기존 컬럼보다 좁아지지 않게 함. 다른 섹션은 그대로. */
+#ai-game .section-label .desc { max-width: 46em; text-wrap: balance; }
+@media (min-width: 1024px) {
+  #ai-game .section-label, #ai-game .ai-list {
+    --ai-w: min(80vw, 1320px);
+    --ai-reserve: 132px;                 /* 1024~1279: 번호만 보이는 목차(폭 66px + 우측 18px) + 여백 48px */
+    --col-pad-right: 96px;               /* 이 구간의 본문 padding-right 전체값 (기존 규칙, 기본은 24px) */
+    --col-left: calc((100vw - 1000px) / 2 + 24px);                            /* 본문 컬럼 왼쪽 시작선 */
+    --col-right: calc(100vw - (100vw - 1000px) / 2 - var(--col-pad-right));  /* 본문 컬럼 오른쪽 끝 */
+    --ai-left: max(24px, 50vw - var(--ai-w) / 2);                            /* 닿고 싶은 왼쪽 끝 */
+    --ai-right: min(50vw + var(--ai-w) / 2, 100vw - var(--ai-reserve));     /* 닿고 싶은 오른쪽 끝 (목차 앞) */
+    margin-left: min(0px, var(--ai-left) - var(--col-left));
+    margin-right: calc(var(--col-right) - var(--ai-right));
+  }
+  #ai-game .section-label { margin-bottom: 30px; }
+}
+@media (min-width: 1280px) {
+  #ai-game .section-label, #ai-game .ai-list { --ai-reserve: 263px; --col-pad-right: 80px; }   /* 라벨까지 보이는 목차(폭 187px + 우측 28px) + 여백 48px */
+}
+@media (min-width: 1400px) {
+  #ai-game .section-label, #ai-game .ai-list { --col-pad-right: 24px; }
+}
+
+/* 19차 수정 5·6: Chain Echo 메인 블록 위 + 출처 칩 + 소제목 + 삼각형 배치(아래 왼쪽 게임 1, 아래 오른쪽 게임 2)와 위로 모이는 화살표 */
+.fg-sources { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.fg-sources li {
+  display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--dk-accent) 55%, transparent); background: color-mix(in srgb, var(--dk-accent) 12%, transparent);
+  color: var(--dk-text); font-size: 13px; font-weight: 600; line-height: 1.5; word-break: keep-all;
+}
+.fg-sources li b { color: var(--dk-accent); font-weight: 800; white-space: nowrap; }
+/* 화살표: 게임 1·2 상단 가운데에서 출발해 가운데로 합쳐진 뒤 ▲로 Chain Echo 를 가리킴 */
+.ai-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px var(--ai-gap, 72px); margin: 8px 0 0; color: var(--dk-accent); }
+.ai-flow .flow-lines { grid-column: 1 / -1; position: relative; height: 120px; }
+.ai-flow .flow-lines::before { /* 위쪽 ▲ */
+  content: ""; position: absolute; left: 50%; top: 2px; transform: translateX(-50%);
+  border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 16px solid currentColor;
+}
+.ai-flow svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ai-flow .flow-label {
+  position: relative; margin: 0; padding-top: 16px; text-align: center; font-size: 19px; line-height: 1.45; font-weight: 700; color: #fff;
+  word-break: keep-all; text-wrap: balance;
+}
+.ai-flow .flow-label::before { /* 출발점 표시: 각 블록 위 가운데의 점 */
+  content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; border-radius: 50%; transform: translateX(-50%);
+  background: var(--dk-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--dk-accent) 28%, transparent);
+}
+.ai-flow .flow-label b { color: var(--dk-accent); font-weight: 800; white-space: nowrap; }
+/* 삼각형 아래 두 블록: 가운데에 화살표가 지나갈 여백(--ai-gap)을 두고, 여유가 있으면 양옆으로 Chain Echo 폭보다 더 나감(--ai-ext). 우측 목차 앞에서 멈춤 */
+.ai-pair { --ai-gap: 72px; gap: 24px var(--ai-gap); container: ai-pair / inline-size; align-items: stretch; }
+@media (min-width: 1024px) {
+  #ai-game .ai-pair, #ai-game .ai-flow {
+    --ai-ext: max(0px, min(min(var(--col-left), var(--ai-left)) - 16px, 100vw - var(--ai-reserve) - var(--ai-right)));
+    margin-left: calc(-1 * var(--ai-ext)); margin-right: calc(-1 * var(--ai-ext));
+  }
+}
+/* 블록 폭이 충분하면(블록당 640px 이상) 19차 이전 lab/ 방식대로 블록 안에서 그림 | 설명을 가로로 놓음. 그보다 좁으면 블록 안은 세로(서브그리드 줄맞춤) 유지 */
+@container ai-pair (min-width: 1352px) {
+  .ai-pair .ai-card, .ai-pair .ai-card.portrait {
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); grid-row: auto; grid-template-rows: none; gap: 28px; row-gap: 28px;
+    align-items: center; align-content: center;
+  }
+  .ai-pair .ai-card.portrait { grid-template-columns: minmax(0, .85fr) minmax(300px, 1.15fr); }
+  .ai-pair .ai-card .info { display: block; padding: 6px 4px 2px 0; }
+  .ai-pair .ai-card .shots { margin-bottom: 0; }
+  .ai-pair .road-carousel { --road-height: clamp(295px, 42vw, 440px); }
+  .ai-pair .ai-card .split { margin: 14px 0 4px; }
+  .ai-pair .ai-card .actions { margin-top: 16px; }
+}
+@media (max-width: 900px) {
+  .ai-flow { display: none; }   /* 1열에서는 화살표를 숨기고 출처 칩이 연결 역할 */
+  .ai-pair { gap: 24px; }
+  .fg-sources li { font-size: 12.5px; }
+}
+
+
+/* 19차: 03 섹션 제목 연출 A안 — "기획을 구현으로"는 기존 제목 스타일, "with AI"만 강조색 + 영문 서체 + 살짝 기울임 */
+.section-label .ko .with-ai {
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, "Pretendard Variable", sans-serif;
+  font-style: italic; font-weight: 700; letter-spacing: 0; color: var(--dk-accent); padding-right: .08em; white-space: nowrap;  /* "with AI"가 줄에서 갈라지지 않게 */
+}
+
+/* 19차 수정 10: 메이플스토리 메인 카드 = 가로 배너 + 타임라인.
+   폭은 AI 섹션과 같은 넓은 컨테이너(최대 1320px, 우측 목차 앞 48px)를 쓰고, 카드 언어(테두리·radius·색·폰트)는 다른 게임 카드와 동일. */
+.game-card.featured.banner { display: block; margin-bottom: 18px; }
+/* 추가: 플레이한 게임 섹션 전체를 with AI 섹션과 같은 넓은 컨테이너로 통일(제목·설명·카드·통계 띠·필터·스트림/선반 같은 왼쪽 시작선) */
+@media (min-width: 1024px) {
+  #gamelog .section-label, #gamelog .section-body {
+    --ai-w: min(80vw, 1320px); --ai-reserve: 132px; --col-pad-right: 96px;
+    --col-left: calc((100vw - 1000px) / 2 + 24px);
+    --col-right: calc(100vw - (100vw - 1000px) / 2 - var(--col-pad-right));
+    --ai-left: max(24px, 50vw - var(--ai-w) / 2);
+    --ai-right: min(50vw + var(--ai-w) / 2, 100vw - var(--ai-reserve));
+    margin-left: min(0px, var(--ai-left) - var(--col-left));
+    margin-right: calc(var(--col-right) - var(--ai-right));
+  }
+}
+@media (min-width: 1280px) { #gamelog .section-label, #gamelog .section-body { --ai-reserve: 263px; --col-pad-right: 80px; } }
+@media (min-width: 1400px) { #gamelog .section-label, #gamelog .section-body { --col-pad-right: 24px; } }
+
+/* 상단 배너: 플레이 스크린샷을 가로로 넓게 cover + 어두운 그라데이션, 공식 이미지는 작은 썸네일로만 */
+.game-card.featured.banner .hero { position: relative; min-height: 250px; display: flex; align-items: flex-end; background: #0e1420; isolation: isolate; overflow: hidden; }
+.game-card.featured.banner .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; z-index: 0; }
+.game-card.featured.banner .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background:
+  linear-gradient(90deg, rgba(8,12,20,.9) 0%, rgba(8,12,20,.72) 42%, rgba(8,12,20,.22) 100%),
+  linear-gradient(180deg, rgba(8,12,20,0) 40%, rgba(8,12,20,.55) 100%); }
+.game-card.featured.banner .hero-body { position: relative; z-index: 2; display: flex; align-items: center; gap: 20px; padding: 28px 28px 26px; width: 100%; }
+.game-card.featured.banner .hero-logo { flex: 0 0 auto; width: 96px; height: 96px; border-radius: 12px; object-fit: cover; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 6px 20px rgba(0,0,0,.4); }
+.game-card.featured.banner .hero-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; color: #fff; }
+.game-card.featured.banner .hero .kicker { color: var(--dk-accent); }
+.game-card.featured.banner h3 { font-size: 32px; color: #fff; line-height: 1.15; }
+.game-card.featured.banner .hero .tag { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.28); color: #fff; }
+.game-card.featured.banner .hero .record { color: #fff; }
+.game-card.featured.banner .hero .record.sub { font-weight: 600; color: rgba(255,255,255,.78); }
+.game-card.featured.banner .hero .record.sub::before { content: "·"; margin-right: 8px; color: rgba(255,255,255,.45); }
+.game-card.featured.banner .lead { margin: 2px 0 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,.88); word-break: keep-all; text-wrap: balance; }
+.game-card.featured.banner .body { padding: 22px 24px 24px; gap: 20px; }
+
+/* 타임라인: 가로선 + 점, 연도 위 / 라벨 아래. 한 해에 여러 기록은 그 점 아래 묶음으로, 마지막 "현재"는 선 끝을 열어 둠 */
+.maple-timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.15fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 10px; }
+.maple-timeline > li { position: relative; display: grid; grid-template-rows: 18px 16px auto; align-content: start; gap: 6px; min-width: 0; }
+.maple-timeline .year { font-size: 15px; font-weight: 800; letter-spacing: -.01em; color: var(--text); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.maple-timeline > li::before { content: ""; position: absolute; top: calc(18px + 6px + 7px); left: 0; right: -10px; height: 2px; background: var(--border-strong); }
+.maple-timeline > li:first-child::before { left: 8px; }
+.maple-timeline > li.now::before { right: 0; background: linear-gradient(90deg, var(--border-strong) 0%, var(--border-strong) 35%, transparent 100%); }
+.maple-timeline .dot { position: relative; z-index: 1; display: block; width: 16px; height: 16px; border-radius: 50%; background: var(--card); border: 3px solid var(--text-3); box-sizing: border-box; }
+.maple-timeline .dot.plan-dot { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); transition: transform .15s ease, box-shadow .15s ease; }
+.maple-timeline .dot.plan-dot:hover, .maple-timeline .dot.plan-dot:focus-visible { transform: scale(1.2); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 28%, transparent); outline: none; }
+.maple-timeline .now .dot { border-color: var(--accent); border-style: dashed; border-width: 2px; background: var(--card); }
+.maple-timeline .items { list-style: none; margin: 0; padding: 0 6px 0 0; display: flex; flex-direction: column; gap: 4px; }
+.maple-timeline .items li { font-size: 13.5px; line-height: 1.45; color: var(--text-2); word-break: keep-all; text-wrap: balance; }
+.maple-timeline .items li.plan-item a { font-weight: 700; color: var(--accent); }
+.maple-timeline .items li.plan-item a:hover { text-decoration: underline; }
+.maple-timeline .now .items li { color: var(--text); font-weight: 600; }
+
+/* 하단: 사진 3장 한 줄 | 기획서 썸네일 2개 한 줄 */
+.maple-foot { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr); gap: 22px; padding-top: 18px; border-top: 1px dashed var(--border); }
+.game-card.featured.banner .maple-gallery { margin-top: 0; }
+.game-card.featured.banner .maple-gallery h4, .maple-plans h4 { margin: 0 0 8px; font-size: 14px; }
+.game-card.featured.banner .maple-photos { grid-auto-rows: 118px; gap: 8px; }
+.maple-plans { margin: 0; padding: 0; border: 0; }
+.plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.plan { display: grid; grid-template-rows: auto 1fr auto; gap: 6px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); color: inherit; align-content: stretch; transition: border-color .15s ease, transform .15s ease; }
+.plan:hover, .plan:focus-visible { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
+.plan .thumb { display: block; aspect-ratio: 16 / 9; border-radius: 7px; overflow: hidden; background: var(--bg-soft); }
+.plan .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.plan .title { font-size: 13.5px; font-weight: 700; line-height: 1.35; color: var(--text); word-break: keep-all; text-wrap: balance; }
+.plan .meta { font-size: 12px; font-weight: 600; color: var(--accent); }
+@media (max-width: 1199px) {
+  .maple-timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 22px; }
+  .maple-timeline > li:nth-child(4)::before { right: 0; }
+  .maple-timeline > li:nth-child(5)::before { left: 8px; }
+  .maple-foot { grid-template-columns: 1fr; gap: 18px; }
+  .game-card.featured.banner .maple-photos { grid-auto-rows: 96px; }
+}
+@media (max-width: 640px) {
+  /* 모바일: 타임라인 세로(위→아래), 왼쪽 세로선 + 점, 오른쪽에 연도·라벨 */
+  .game-card.featured.banner .hero { min-height: 0; }
+  .game-card.featured.banner .hero-body { padding: 20px 16px 18px; gap: 14px; align-items: flex-start; }
+  .game-card.featured.banner .hero-logo { width: 64px; height: 64px; }
+  .game-card.featured.banner h3 { font-size: 26px; }
+  .game-card.featured.banner .lead { font-size: 14px; }
+  .game-card.featured.banner .body { padding: 18px 16px 18px; gap: 18px; }
+  .game-card.featured.banner .hero .record.sub::before { content: none; }
+  .maple-timeline { display: flex; flex-direction: column; gap: 0; }
+  .maple-timeline > li { grid-template-columns: 16px minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: "dot year" "line items"; column-gap: 12px; row-gap: 4px; padding-bottom: 18px; }
+  .maple-timeline > li:last-child { padding-bottom: 0; }
+  .maple-timeline .year { grid-area: year; align-self: center; }
+  .maple-timeline .dot { grid-area: dot; align-self: center; }
+  .maple-timeline .items { grid-area: items; padding: 0; }
+  .maple-timeline > li::before, .maple-timeline > li:first-child::before, .maple-timeline > li:nth-child(5)::before { top: 8px; bottom: 0; left: 7px; right: auto; width: 2px; height: auto; background: var(--border-strong); }
+  .maple-timeline > li.now::before { background: linear-gradient(180deg, var(--border-strong) 0%, transparent 100%); bottom: -16px; }
+  .maple-timeline > li:nth-child(4)::before { right: auto; }
+  .game-card.featured.banner .maple-photos { grid-auto-rows: 64px; gap: 6px; }
+  .plan-grid { gap: 8px; }
+  .plan .title { font-size: 12.5px; }
+}
+
+/* 19차 수정 8: 게임 밖 활동 — 챕터 탭 + 캐러셀 바깥 좌우 화살표 + 아래 페이지 점 */
+/* 수정 11: 챕터 탭 확대(17.5px) + 대표 사진 썸네일 + 사진 수, 호버 시 떠오름 */
+.beyond-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; }
+.beyond-tabs .btab { display: inline-flex; align-items: center; gap: 10px; font-size: 17.5px; font-weight: 700; line-height: 1.2; padding: 8px 18px 8px 9px; cursor: pointer; color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.04); transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background-color .15s ease, color .15s ease; }
+.beyond-tabs .btab-thumb { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--border); }
+.beyond-tabs .btab-count { font-size: 13px; font-weight: 700; color: var(--text-3); margin-left: 2px; }
+.beyond-tabs .btab:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.10); border-color: var(--accent); color: var(--accent); }
+.beyond-tabs .btab:hover .btab-thumb { box-shadow: 0 0 0 1px var(--accent); }
+.beyond-tabs .btab.is-on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 30%, transparent); }
+.beyond-tabs .btab.is-on .btab-count { color: var(--on-accent); opacity: .85; }
+.beyond-tabs .btab.is-on .btab-thumb { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(255,255,255,.7); }
+.beyond-tabs .btab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .beyond-tabs .btab { transition: none; } .beyond-tabs .btab:hover { transform: none; } }
+@media (max-width: 640px) { .beyond-tabs { gap: 8px; margin-bottom: 18px; } .beyond-tabs .btab { font-size: 15.5px; padding: 7px 14px 7px 8px; gap: 8px; } .beyond-tabs .btab-thumb { width: 26px; height: 26px; } }
+/* 화살표를 사진+글 묶음 전체의 바깥 양끝에: [←] [사진] [글] [→]. 기준 상자는 .beyond-car 이며 좌우로 --out 만큼 본문 칸 밖으로 나가되,
+   오른쪽은 우측 목차(고정, 100vw - 209px 에서 시작)와 24px 이상 떨어지도록 --room 으로 제한(부족하면 묶음이 안쪽으로 줄어듦). */
+.beyond-car { position: relative; --arrow: 52px; --out: 0px; --right-ext: var(--out); padding: 0 calc(var(--arrow) + 64px); margin-left: calc(-1 * var(--out)); margin-right: calc(-1 * var(--right-ext)); }
+.beyond-stage { position: static; padding: 0; }
+.carousel.big.chapters { position: static; overflow: visible; }
+@media (min-width: 1024px) { .beyond-car { --out: 12px; --col-right: calc(50vw + 404px); --room: calc(100vw - 108px - var(--col-right)); --right-ext: min(var(--room), var(--out)); grid-template-columns: minmax(0, 2.2fr) minmax(240px, 1fr); } } /* 1024~1279: 좁은 목차(100vw-84px 시작) */
+@media (min-width: 1280px) { .beyond-car { --out: 80px; --room: calc(100vw - 233px - var(--col-right)); } }  /* 왼쪽은 칸 밖 80px, 오른쪽은 목차(100vw-209px 시작)와 24px */
+@media (min-width: 1280px) { .beyond-car { --col-right: calc(50vw + 420px); } }
+@media (min-width: 1400px) { .beyond-car { --col-right: calc(50vw + 476px); grid-template-columns: minmax(0, 2.2fr) minmax(265px, 1fr); } }
+.carousel.big.chapters .track { overflow: hidden; border-radius: inherit; }
+.carousel.big.chapters .car-btn {
+  top: 50%; width: 52px; height: 52px; font-size: 28px; border: 1px solid var(--border-strong); background: var(--car-btn-bg, #f1f3f5); color: var(--text);  /* 흰 배경에서 가시성: 옅은 회색 채움(다크는 --car-btn-bg) */
+  box-shadow: var(--shadow); transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease, opacity .15s ease;
+}
+.carousel.big.chapters .car-btn.prev { left: 0; }
+.carousel.big.chapters .car-btn.next { right: 0; }
+.carousel.big.chapters .car-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); transform: translateY(-50%) scale(1.06); }
+.carousel.big.chapters .car-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.carousel.big.chapters .dots { position: static; justify-content: center; align-items: center; gap: 8px; padding: 10px 0 12px; }
+.carousel.big.chapters .dots button { width: 10px; height: 10px; }
+@media (prefers-reduced-motion: reduce) { .carousel.big.chapters .car-btn { transition: none; } .carousel.big.chapters .car-btn:hover { transform: translateY(-50%); } }
+@media (max-width: 820px) {
+  /* 좁은 화면: 화살표를 사진 아래 좌우로 */
+  .beyond-car { position: static; padding: 0; margin: 0; }
+  .beyond-stage { position: relative; padding: 0 0 56px; }
+  .carousel.big.chapters { position: relative; }
+  .carousel.big.chapters .car-btn { top: auto; bottom: -56px; width: 44px; height: 44px; font-size: 24px; transform: none; }
+  .carousel.big.chapters .car-btn.prev { left: 0; } .carousel.big.chapters .car-btn.next { right: 0; }
+  .carousel.big.chapters .car-btn:hover { transform: scale(1.06); }
+}
+
+/* 19차 수정 13: 커버 스트림 축소(세로 커버 138px, 1440에서 한 줄 7장), 앱 아이콘 120px, "작업으로 이어진 게임" 4장 축소 + 배지/연결 문구 강조 */
+.stream .track { gap: 10px; }
+.stream .tile { width: 138px; }
+.stream .tile .tile-cover { height: 184px; }
+.stream .tile.is-square { width: 120px; }
+.stream .tile.is-square .tile-cover { height: 120px; }
+@media (max-width: 640px) { .stream .tile { width: 124px; } .stream .tile .tile-cover { height: 165px; } .stream .tile.is-square { width: 120px; } .stream .tile.is-square .tile-cover { height: 120px; } }
+.linked-list { grid-template-columns: repeat(4, minmax(0, 172px)); gap: 12px; }
+.linked-card { gap: 8px; padding: 9px; }
+.linked-card .tile-badge { font-size: 12px; font-weight: 800; padding: 3px 8px; left: 7px; top: 7px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.linked-card .lc-body strong { font-size: 13.5px; }
+.linked-card .lc-links a { font-size: 13px; font-weight: 700; color: var(--accent); word-break: keep-all; }
+@media (max-width: 820px) { .linked-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .linked-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 19차 수정 14: 섹션 제목 강화(01~08 공통) — h2 42px/900, 영문 소제목 13.5px·번호 강조, 제목 위 여백 확대, 밑줄 비례 확대 */
+.section { padding-top: 112px; }
+main > .section:first-child { padding-top: 72px; }
+.section.compact { padding-top: 64px; }
+.section-label { margin-bottom: 36px; }
+.section-label .en { font-size: 13.5px; font-weight: 700; margin-bottom: 10px; }
+.section-label .ko { font-size: 42px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }  /* 주인 피드백: 굵기 한 단계 낮춤(기존 800 → 700) */
+html[data-deco="line"] .section-label .ko::after { width: 44px; height: 4px; margin-top: 18px; }
+@media (max-width: 820px) {
+  .section { padding-top: 76px; }
+  main > .section:first-child { padding-top: 48px; }
+  .section.compact { padding-top: 48px; }
+  .section-label { margin-bottom: 26px; }
+  .section-label .ko { font-size: 32px; }
+  html[data-deco="line"] .section-label .ko::after { width: 36px; margin-top: 14px; }
+}
+
+/* 수정 14: 메이플 카드 강조 — 카드↔통계 띠 56px, 배너 오른쪽 큰 숫자 블록, 소제목 17.5px + 강조색 세로 막대, 기획서 썸네일 강조 테두리 + 배지 */
+#gamelog .game-card.featured.banner { margin-bottom: 38px; }   /* + 통계 띠 margin-top 18px = 56px */
+.game-card.featured.banner .hero-body { justify-content: space-between; gap: 24px; }
+.game-card.featured.banner .hero-text { flex: 1 1 auto; }
+.hero-nums { list-style: none; margin: 0; padding: 4px 0 4px 28px; display: flex; gap: 32px; flex: 0 0 auto; border-left: 1px solid rgba(255,255,255,.22); color: #fff; }
+.hero-nums li { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hero-nums strong { font-size: 56px; font-weight: 900; line-height: 1; letter-spacing: -.03em; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.hero-nums strong small { font-size: 24px; font-weight: 800; margin-left: 3px; letter-spacing: -.01em; }
+.hero-nums span { font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,.82); word-break: keep-all; }
+.game-card.featured.banner .maple-gallery h4, .maple-plans h4 { font-size: 17.5px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; padding-left: 12px; border-left: 4px solid var(--accent); margin: 0 0 12px; }
+.plan { border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--border)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent); }
+.plan:hover, .plan:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.plan .thumb { position: relative; }
+.plan-badge { position: absolute; left: 8px; top: 8px; font-size: 12px; font-weight: 800; letter-spacing: .02em; padding: 3px 9px; border-radius: 6px; background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+@media (max-width: 1023px) { .hero-nums strong { font-size: 44px; } .hero-nums strong small { font-size: 20px; } .hero-nums { gap: 22px; padding-left: 20px; } }
+@media (max-width: 640px) {
+  /* 390: 숫자 블록이 배너 글 아래로 내려가 2열 */
+  .game-card.featured.banner .hero-body { flex-wrap: wrap; gap: 14px; }
+  .hero-nums { width: 100%; flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.22); }
+  .hero-nums strong { font-size: 40px; } .hero-nums strong small { font-size: 18px; }
+  #gamelog .game-card.featured.banner { margin-bottom: 30px; }
+  .game-card.featured.banner .maple-gallery h4, .maple-plans h4 { font-size: 16px; }
+}
+
+/* 게임 밖 활동 화살표 원 배경: 라이트 #f1f3f5, 다크는 카드보다 살짝 밝은 톤 */
+:root { --car-btn-bg: #f1f3f5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --car-btn-bg: #1c2129; } }
+:root[data-theme="dark"] { --car-btn-bg: #1c2129; }
+
+/* 19차 수정 16: 섹션 번호를 영문 소제목에서 빼서 제목(h2) 왼쪽 앞에 내어 걸기(hanging). 번호 30px/300, 차분한 강조색, 제목 첫 줄과 기준선 맞춤 */
+.section-label .ko .num {
+  display: inline-block; font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: 1; vertical-align: baseline;  /* 제목과 같은 크기·굵기·서체, 기준선 맞춤 */
+  color: var(--num-color); font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+  width: var(--num-w); text-align: left; margin: 0 14px 0 calc(-1 * var(--title-x));  /* 수정 20: 번호를 본문 시작선 왼쪽 바깥으로 내어 걸기(번호 폭 + 14px). 제목·소제목·설명·내용은 본문 시작선 */
+}
+/* 수정 20: 번호 폭 = 제목 글자 크기 × 1.2(두 자리 고정). 밑줄은 번호 바로 아래(번호 시작에 맞춤). 색 라이트 #6e97e2 */
+.section-label { --num-w: calc(42px * 1.2); --title-x: calc(var(--num-w) + 14px); --num-color: #6e97e2; }
+.dark-block .section-label { --num-color: #a8c4ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .section-label { --num-color: #7fa3e6; } }
+.section-label .en { padding-left: 0; }
+html[data-deco="line"] .section-label .ko::after { margin-left: calc(-1 * var(--title-x)); }
+@media (max-width: 1199px) {
+  /* 내어 걸 공간이 없는 폭: 번호를 제목 앞에 인라인, 밑줄은 번호 아래(번호 시작 = 본문 시작선) */
+  .section-label .ko .num { margin-left: 0; }
+  html[data-deco="line"] .section-label .ko::after { margin-left: 0; }
+}
+@media (max-width: 820px) { .section-label { --num-w: calc(32px * 1.2); } }
+
+/* 수정 18→19: 상단 고정 메뉴 — "연락하기" 버튼 제거, 1024px 이상에서는 브랜드만(섹션 이동은 우측 목차). 1023px 이하는 햄버거 메뉴 유지 */
+@media (min-width: 1024px) {
+  .nav-right { display: none; }
+}
+
+/* 19차 수정 21: 섹션 제목 밑줄 제거(html[data-deco="line"] 해제). 제목→설명글 14px, 제목/설명글→내용 36px(모바일 26px)로 모든 섹션 동일 */
+.section-label .desc { margin-top: 14px; }
+#ai-game .section-label { margin-bottom: 36px; }
+@media (max-width: 820px) { #ai-game .section-label { margin-bottom: 26px; } }
+@media (min-width: 821px) { .ai-heading .growth-link { padding-top: 12px; padding-bottom: 12px; } }  /* 링크 높이를 제목 줄(50px) 이하로 맞춰 03의 제목→설명글 간격도 14px */
+
+/* 19차 수정 22: 메이플 배너 왼쪽 블록 — 제목 36px, 키커 14px(+MMORPG 태그를 키커 줄에), 문장 17px, 아이콘 120px. 배너 높이는 250 → 240px 로 줄임 */
+.game-card.featured.banner .hero { min-height: 240px; }
+.game-card.featured.banner .hero-body { padding: 22px 28px 22px; gap: 22px; }
+.game-card.featured.banner .hero-logo { width: 120px; height: 120px; border-radius: 14px; }
+.game-card.featured.banner .hero-text { gap: 6px; }
+.game-card.featured.banner .hero .kicker { font-size: 14px; letter-spacing: .1em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.game-card.featured.banner .hero .kicker .tag { font-size: 13px; padding: 2px 9px; letter-spacing: .02em; text-transform: none; line-height: 1.5; }
+.game-card.featured.banner h3 { font-size: 36px; line-height: 1.12; }
+.game-card.featured.banner .lead { font-size: 17px; line-height: 1.5; margin-top: 2px; }
+@media (max-width: 640px) {
+  .game-card.featured.banner .hero-body { padding: 18px 16px 16px; gap: 12px; }
+  .game-card.featured.banner .hero-logo { width: 80px; height: 80px; }
+  .game-card.featured.banner .hero .kicker { font-size: 13px; }
+  .game-card.featured.banner h3 { font-size: 30px; }
+  .game-card.featured.banner .lead { font-size: 15px; }
+}
+
+/* 수정 22 추가: 숫자 블록 — 굵기 800, 단위는 작게 연파랑, 라벨 더 밝게, 카운트업 중 폭 고정(tabular-nums + 자릿수 고정 폭) */
+.hero-nums strong { font-weight: 800; }
+.hero-nums strong .n { display: inline-block; min-width: calc(var(--d, 2) * 1ch); text-align: right; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.hero-nums strong small { font-size: 20px; font-weight: 700; color: #a8c4ff; margin-left: 4px; }
+.hero-nums span { color: rgba(255,255,255,.92); }
+
+/* 수정 23: 번호·제목 크기 차등 — 제목 h2 38px(모바일 28px), 번호는 42px(모바일 32px) 유지, 굵기 700 동일, 기준선 맞춤. 내어 걸기 폭은 번호 폭(42×1.2) 기준 그대로. 03 with AI 는 제목과 같은 38px(상속). 메이플 카드 제목 36 → 32px(모바일 26px) */
+.section-label .ko { font-size: 38px; }
+.section-label .ko .num { font-size: 42px; }
+.game-card.featured.banner h3 { font-size: 32px; }
+@media (max-width: 820px) {
+  .section-label .ko { font-size: 28px; }
+  .section-label .ko .num { font-size: 32px; }
+}
+@media (max-width: 640px) {
+  .game-card.featured.banner h3 { font-size: 26px; }
+}
+
+/* 수정 24: 게임 밖 활동 캐러셀 사진 왼쪽 시작점을 챕터 탭 줄 왼쪽 끝(본문 시작선)에 맞춤. 왼쪽으로 내보내는 폭 = 화살표 52px + 64px = 116px(단, 화살표가 화면 끝에서 24px 이상 떨어지도록 (100vw-1000px)/2 로 제한 → 1024~1279 는 그 폭만큼만). 오른쪽(--out/--room)은 그대로. 사진 폭은 줄지 않고 왼쪽으로 넓어짐 */
+@media (min-width: 1024px) {
+  .beyond-car { --out-left: min(calc(var(--arrow) + 64px), calc((100vw - 1000px) / 2)); margin-left: calc(-1 * var(--out-left)); }
+}
+
+/* 수정 26: 배너 숫자 — 수정 22 추가의 `.hero-nums span` 라벨 규칙이 숫자 span(.n)에도 걸려 13.5px 로 작아졌던 것을 바로잡음(라벨은 li 직속 span 으로 한정). 숫자 60px/800, 단위 24px, 라벨 14px. 고정 폭은 tabular-nums 자릿수 폭과 같아 글자가 눌리지 않음 */
+.hero-nums li > span { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.92); }
+.hero-nums strong { font-size: 60px; font-weight: 800; letter-spacing: -.03em; }
+.hero-nums strong .n { font-size: inherit; font-weight: inherit; color: inherit; line-height: inherit; vertical-align: baseline; }
+.hero-nums strong small { font-size: 24px; }
+@media (max-width: 1023px) { .hero-nums strong { font-size: 48px; } .hero-nums strong small { font-size: 20px; } }
+@media (max-width: 640px) { .hero-nums strong { font-size: 44px; } .hero-nums strong small { font-size: 18px; } }
+
+/* 수정 25: 번호 육안 바닥선 보정 — 3배 확대 실측에서 숫자 잉크 아래 끝이 한글 제목 글자 아래 끝보다 1440 에서 3px, 390 에서 2.3px 위에 있어 번호를 그만큼 내림(기준선은 그대로, position 으로만 이동) */
+.section-label .ko .num { position: relative; top: 3px; }
+@media (max-width: 820px) { .section-label .ko .num { top: 2px; } }
+
+/* 수정 27: 숫자 블록 계단 배치 — 각 칸은 설명 글(위) → 큰 숫자(아래), 숫자는 --stair 만큼 오른쪽으로 내밀어 설명 글 오른쪽 끝을 넘김. 두 칸 같은 규칙, 숫자 폭 고정이라 카운트업 중 위치 불변 */
+.hero-nums { --stair: 28px; }
+.hero-nums li { align-items: flex-start; gap: 4px; }
+.hero-nums li > span { order: 0; padding-left: 0; }
+.hero-nums li > strong { order: 1; margin-left: var(--stair); }
+@media (max-width: 640px) {
+  .hero-nums { --stair: 14px; }
+  .hero-nums strong { font-size: 40px; } .hero-nums strong small { font-size: 17px; }
+}
+
+/* 수정 28/30: 메이플스토리 메인 카드(#game-maplestory) 안 모든 글씨를 메이플스토리체(넥슨, 2017, FONTRIX 제작)로. 수정 30: 셀프 호스팅 서브셋 대신 눈누(noonnu)가 jsDelivr 로 공개 배포하는 원본 웹폰트(Light/Bold .woff, 각 약 400KB)를 링크로 불러옴. local() 미사용, font-display: swap, 폴백은 기존 서체.
+   굵기는 Light(300)·Bold(700) 둘뿐 → 기존 500 이하는 Light, 600 이상은 Bold 로 매핑되어 위계 유지(배너 숫자는 수정 29 정정으로 Light). 카드 밖(통계 띠·다른 섹션)은 그대로 */
+@font-face { font-family: "Maplestory"; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/MaplestoryOTFLight.woff") format("woff"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Maplestory"; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/MaplestoryOTFBold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
+#game-maplestory, #game-maplestory * { font-family: "Maplestory", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif; }
+
+/* 수정 29: 06 게임 밖 활동만 예외 — 섹션 제목 아래 끝 ↔ 챕터 탭 줄 위 끝 간격을 탭 줄 아래 끝 ↔ 사진 위 끝(33px)과 같게(36 → 33px). 탭 ↔ 사진 간격은 그대로(타임라인 연도 Light 는 주인 정정으로 취소, 원래 굵기 유지) */
+#beyond .section-label { margin-bottom: 33px; }
+@media (max-width: 820px) { #beyond .section-label { margin-bottom: 26px; } }  /* 모바일은 다른 섹션과 같은 26px 유지(사진이 글 아래라 비교 대상 없음) */
+
+/* 수정 29 정정: 배너 숫자 "10년+"·"2000일"(숫자+단위)을 메이플스토리체 Light(300)로, 크기 60px·카운트업·고정 폭 유지. 배너 위쪽 빈 공간 축소 — 내용을 세로 가운데로(flex-end → center), 상하 여백 22 → 18px, 배너 높이 1440 240 → 200px. 배경 cover 위치는 가운데로 재조정 */
+.hero-nums strong, .hero-nums strong .n, .hero-nums strong small { font-weight: 300; }
+.game-card.featured.banner .hero { min-height: 200px; align-items: center; }
+.game-card.featured.banner .hero-body { padding: 18px 28px; }
+.game-card.featured.banner .hero-bg { object-position: center 45%; }
+@media (max-width: 640px) {
+  .game-card.featured.banner .hero-body { padding: 14px 16px 14px; }
+  .hero-nums { padding-top: 12px; }
+}
+
+/* 수정 31: 배너 숫자 "10년+"·"2000일"(숫자+단위)을 다시 Bold(700)로(고정 폭 유지). 타임라인 "현재" 아래 라벨은 다른 라벨과 같은 굵기(400), 연도 "현재" 표기는 그대로 */
+.hero-nums strong, .hero-nums strong .n, .hero-nums strong small { font-weight: 700; }
+.maple-timeline .now .items li { font-weight: 400; }
+/* 수정 31: 06 제목 "게임 밖 활동" 글자 잉크 아래 끝 ↔ 탭 줄 위 끝을 탭 줄 아래 끝 ↔ 사진 상자 위 끝(24px)과 같게. 실측: 잉크 아래 끝→탭 38.4px(상자 기준 33px) → 제목 여백 33 → 19px 로 잉크 기준 약 24px. 모바일 26px 은 그대로 */
+@media (min-width: 821px) { #beyond .section-label { margin-bottom: 19px; } }
+
+/* 수정 32: 타임라인 "현재" 아래 라벨 색을 일반 라벨과 같게(var(--text) → var(--text-2)). 굵기·크기는 이미 동일(400/13.5px) */
+.maple-timeline .now .items li { color: var(--text-2); }
