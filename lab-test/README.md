@@ -14,4 +14,4 @@
 6. 플레이한 게임 5종 추가: Hollow Knight(콘솔 · 그 외 닌텐도), INARI: The Seven Daughters(PC · 액션 · 메트로배니아), 이용약관에 동의하고 싶어(PC · 퍼즐 · 시뮬레이션), 아주르 프로밀리아·실버 팰리스(모바일 · PC · 수집형 RPG). 커버는 `lab-test/assets/games/covers/` 에만 추가했고, 요약 띠·분포 바·칩·줄 라벨의 수를 79종 기준으로 다시 계산했습니다. 게임 팝업의 커버는 타일 이미지 주소를 그대로 쓰도록 바꿨습니다.
 
 스크린샷: `lab-test/screenshots/` (1440px · 390px)
-7. 플레이한 게임의 몬길: STAR DIVE 카드·타일 연결 문구 "AI 게임 ‘태그 보스전’의 원작" → "AI 게임 ‘태그 보스전’의 패링 및 교체 시스템 참고". "캐릭터 콘셉트 차용" 문구와 `lab/projects/chain-echo-spec.html` 은 그대로.
+7. 플레이한 게임의 몬길: STAR DIVE 카드·타일 연결 문구를 "패링 및 교체 시스템 참고"로 줄이고, "캐릭터 콘셉트 차용" 문구를 테스트 페이지 전체에서 제거. `projects/chain-echo-spec.html` 은 `lab/projects/` 사본으로, 머리글의 원작 관련 문장을 빼고 자산 경로만 `../../lab/assets/` 로 바꿈.
