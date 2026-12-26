@@ -1464,16 +1464,21 @@ html[data-deco="line"] .section-label .ko::after { width: 44px; height: 4px; mar
 
 /* 19차 수정 16: 섹션 번호를 영문 소제목에서 빼서 제목(h2) 왼쪽 앞에 내어 걸기(hanging). 번호 30px/300, 차분한 강조색, 제목 첫 줄과 기준선 맞춤 */
 .section-label .ko .num {
-  display: inline-block; font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: 1; vertical-align: baseline;  /* 제목과 같은 크기·굵기·서체 */
-  color: var(--num-color, #8fb0ec); font-variant-numeric: tabular-nums; font-feature-settings: "tnum";  /* 수정 19 추가: 연한 파랑(라이트 #8fb0ec, 03 어두운 블록 #a8c4ff) */
-  width: var(--num-w); margin: 0 14px 0 0; text-align: left;  /* 번호는 본문 시작선에서 시작, 폭 고정(두 자리)으로 섹션 간 일정 */
+  display: inline-block; font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: 1; vertical-align: baseline;  /* 제목과 같은 크기·굵기·서체, 기준선 맞춤 */
+  color: var(--num-color); font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
+  width: var(--num-w); text-align: left; margin: 0 14px 0 calc(-1 * var(--title-x));  /* 수정 20: 번호를 본문 시작선 왼쪽 바깥으로 내어 걸기(번호 폭 + 14px). 제목·소제목·설명·내용은 본문 시작선 */
 }
-/* 수정 19: 영문 소제목과 밑줄의 왼쪽 시작을 제목 글자 시작 위치(번호 폭 + 14px)에 맞춤. 번호 폭 = 제목 글자 크기 × 1.2 */
-.section-label { --num-w: calc(42px * 1.2); --title-x: calc(var(--num-w) + 14px); --num-color: #8fb0ec; }
+/* 수정 20: 번호 폭 = 제목 글자 크기 × 1.2(두 자리 고정). 밑줄은 번호 바로 아래(번호 시작에 맞춤). 색 라이트 #6e97e2 */
+.section-label { --num-w: calc(42px * 1.2); --title-x: calc(var(--num-w) + 14px); --num-color: #6e97e2; }
 .dark-block .section-label { --num-color: #a8c4ff; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .section-label { --num-color: #7fa3e6; } }
-.section-label .en { padding-left: var(--title-x); }
-html[data-deco="line"] .section-label .ko::after { margin-left: var(--title-x); }
+.section-label .en { padding-left: 0; }
+html[data-deco="line"] .section-label .ko::after { margin-left: calc(-1 * var(--title-x)); }
+@media (max-width: 1199px) {
+  /* 내어 걸 공간이 없는 폭: 번호를 제목 앞에 인라인, 밑줄은 번호 아래(번호 시작 = 본문 시작선) */
+  .section-label .ko .num { margin-left: 0; }
+  html[data-deco="line"] .section-label .ko::after { margin-left: 0; }
+}
 @media (max-width: 820px) { .section-label { --num-w: calc(32px * 1.2); } }
 
 /* 수정 18→19: 상단 고정 메뉴 — "연락하기" 버튼 제거, 1024px 이상에서는 브랜드만(섹션 이동은 우측 목차). 1023px 이하는 햄버거 메뉴 유지 */
