@@ -1554,8 +1554,22 @@ html[data-deco="line"] .section-label .ko::after { margin-left: calc(-1 * var(--
   .hero-nums strong { font-size: 40px; } .hero-nums strong small { font-size: 17px; }
 }
 
-/* 수정 28: 메이플스토리 메인 카드(#game-maplestory) 안 모든 글씨를 메이플스토리체(넥슨, 2017, FONTRIX 제작)로. 주인 지시로 Light·Bold 를 KS X 1001 한글 2350자 + ASCII/Latin-1 + 기호로 서브셋한 woff2 셀프 호스팅(원본 OTF 는 저장소에 넣지 않음; 넥슨 배포 조건: 무료·상업 사용·웹 임베딩 허용, 폰트 파일 수정·편집 후 재배포는 금지 조항 있음 → 주인 확인 하에 적용), font-display: swap, 폴백은 기존 서체.
-   굵기는 Light(300)·Bold(700) 둘뿐 → 기존 500 이하는 Light, 600 이상은 Bold 로 매핑되어 위계 유지. 카드 밖(통계 띠·다른 섹션)은 그대로 */
-@font-face { font-family: "Maplestory"; src: url("assets/fonts/MaplestoryOTFLight.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: "Maplestory"; src: url("assets/fonts/MaplestoryOTFBold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+/* 수정 28/30: 메이플스토리 메인 카드(#game-maplestory) 안 모든 글씨를 메이플스토리체(넥슨, 2017, FONTRIX 제작)로. 수정 30: 셀프 호스팅 서브셋 대신 눈누(noonnu)가 jsDelivr 로 공개 배포하는 원본 웹폰트(Light/Bold .woff, 각 약 400KB)를 링크로 불러옴. local() 미사용, font-display: swap, 폴백은 기존 서체.
+   굵기는 Light(300)·Bold(700) 둘뿐 → 기존 500 이하는 Light, 600 이상은 Bold 로 매핑되어 위계 유지(배너 숫자는 수정 29 정정으로 Light). 카드 밖(통계 띠·다른 섹션)은 그대로 */
+@font-face { font-family: "Maplestory"; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/MaplestoryOTFLight.woff") format("woff"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Maplestory"; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/MaplestoryOTFBold.woff") format("woff"); font-weight: 700; font-style: normal; font-display: swap; }
 #game-maplestory, #game-maplestory * { font-family: "Maplestory", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif; }
+
+/* 수정 29: 06 게임 밖 활동만 예외 — 섹션 제목 아래 끝 ↔ 챕터 탭 줄 위 끝 간격을 탭 줄 아래 끝 ↔ 사진 위 끝(33px)과 같게(36 → 33px). 탭 ↔ 사진 간격은 그대로(타임라인 연도 Light 는 주인 정정으로 취소, 원래 굵기 유지) */
+#beyond .section-label { margin-bottom: 33px; }
+@media (max-width: 820px) { #beyond .section-label { margin-bottom: 26px; } }  /* 모바일은 다른 섹션과 같은 26px 유지(사진이 글 아래라 비교 대상 없음) */
+
+/* 수정 29 정정: 배너 숫자 "10년+"·"2000일"(숫자+단위)을 메이플스토리체 Light(300)로, 크기 60px·카운트업·고정 폭 유지. 배너 위쪽 빈 공간 축소 — 내용을 세로 가운데로(flex-end → center), 상하 여백 22 → 18px, 배너 높이 1440 240 → 200px. 배경 cover 위치는 가운데로 재조정 */
+.hero-nums strong, .hero-nums strong .n, .hero-nums strong small { font-weight: 300; }
+.game-card.featured.banner .hero { min-height: 200px; align-items: center; }
+.game-card.featured.banner .hero-body { padding: 18px 28px; }
+.game-card.featured.banner .hero-bg { object-position: center 45%; }
+@media (max-width: 640px) {
+  .game-card.featured.banner .hero-body { padding: 14px 16px 14px; }
+  .hero-nums { padding-top: 12px; }
+}
