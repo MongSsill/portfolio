@@ -451,26 +451,33 @@
 
       <!-- 메인 게임 (가장 오래 한 게임) -->
       <article class="game-card featured banner reveal" id="game-maplestory" data-genre="main-mmorpg">
-        <div class="art">
-          <img class="art-bg" src="../lab/assets/games/maplestory.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-          <img src="../lab/assets/games/maplestory.webp" alt="메이플스토리 공식 대표 이미지" loading="lazy" />
+        <div class="hero">
+          <img class="hero-bg" src="../lab/assets/beyond/maple-play-2.webp" alt="" aria-hidden="true" width="1400" height="788" loading="lazy" decoding="async" />
+          <div class="hero-body">
+            <img class="hero-logo" src="../lab/assets/games/maplestory.webp" alt="메이플스토리 공식 대표 이미지" width="400" height="400" loading="lazy" decoding="async" />
+            <div class="hero-text">
+              <p class="kicker">가장 오래 한 게임</p>
+              <h3>메이플스토리</h3>
+              <div class="row"><span class="tag">MMORPG</span><span class="record" data-maple-period>2003년부터 · 누적 10년 이상</span><span class="record sub">2000일 출석</span></div>
+              <p class="lead">지속적인 플레이로 엔드 콘텐츠까지 도전해 왔습니다.</p>
+            </div>
+          </div>
         </div>
         <div class="body">
-          <p class="kicker">가장 오래 한 게임</p>
-          <h3>메이플스토리</h3>
-          <div class="row"><span class="tag">MMORPG</span><span class="record">플레이 기간 10년</span></div>
-          <p class="lead">지속적인 플레이로 엔드 콘텐츠까지 도전해 왔습니다.</p>
-          <ul class="maple-stats" aria-label="메이플스토리 기록">
-            <li><strong>10<small>년</small></strong><span>플레이 기간</span></li>
-            <li><strong>2000<small>일</small></strong><span>출석 업적</span></li>
-            <li><strong class="txt">하드 발드릭스</strong><span>최상위 보스 격파</span></li>
-            <li><strong class="txt">데스티니 무기</strong><span>획득</span></li>
-            <li><strong>2<small>건</small></strong><span>기획서</span></li>
-          </ul>
-          <div class="maple-gallery" aria-labelledby="maple-gallery-title">
-            <h4 id="maple-gallery-title">최근 5년의 기록</h4>
-            <div class="maple-photos" data-photo-gallery>
-              <figure data-caption="">
+          <ol class="maple-timeline" aria-label="메이플스토리 플레이 타임라인">
+            <li><span class="year">2003</span><span class="dot" aria-hidden="true"></span><ul class="items"><li>메이플스토리 시작</li></ul></li>
+            <li><span class="year">2018</span><span class="dot" aria-hidden="true"></span><ul class="items"><li>The BLACK 업데이트 이후 본격 플레이</li></ul></li>
+            <li><span class="year">2019</span><span class="dot" aria-hidden="true"></span><ul class="items"><li>길드 운영</li></ul></li>
+            <li><span class="year">2022</span><span class="dot" aria-hidden="true"></span><ul class="items"><li>리부트 월드 플레이</li></ul></li>
+            <li class="has-plan"><span class="year">2025</span><a class="dot plan-dot" href="#pdf-maple-observatory" aria-label="기획서 ‘월묘의 까막산 천문대’ PDF 카드로 이동"></a><ul class="items"><li class="plan-item"><a href="#pdf-maple-observatory">기획서 ‘월묘의 까막산 천문대’</a></li></ul></li>
+            <li class="has-plan"><span class="year">2026</span><a class="dot plan-dot" href="#pdf-maple-party" aria-label="기획서 ‘파티 모집 게시판’ PDF 카드로 이동"></a><ul class="items"><li>2000일 출석 업적</li><li>데스티니 무기 획득</li><li>최상위 보스 ‘하드 발드릭스’ 격파</li><li class="plan-item"><a href="#pdf-maple-party">기획서 ‘파티 모집 게시판’</a></li></ul></li>
+            <li class="now"><span class="year">현재</span><span class="dot" aria-hidden="true"></span><ul class="items"><li>일반 월드에서 플레이 중</li></ul></li>
+          </ol>
+          <div class="maple-foot">
+            <div class="maple-gallery" aria-labelledby="maple-gallery-title">
+              <h4 id="maple-gallery-title">최근 5년의 기록</h4>
+              <div class="maple-photos" data-photo-gallery>
+                <figure data-caption="">
                 <button type="button" class="photo-btn" aria-label="메이플스토리 플레이 스크린샷 1 크게 보기">
                   <img src="../lab/assets/beyond/maple-play-1.webp" alt="메이플스토리 플레이 스크린샷 1" width="1400" height="788" loading="lazy" decoding="async" />
                 </button>
@@ -485,21 +492,22 @@
                   <img src="../lab/assets/beyond/maple-2000days.webp" alt="2000일 출석 기록" width="768" height="182" loading="lazy" decoding="async" />
                 </button>
               </figure>
+              </div>
             </div>
-          </div>
-          <div class="maple-plans" aria-labelledby="maple-plans-title">
-            <h4 id="maple-plans-title">이 게임에서 기획한 것</h4>
-            <div class="plan-grid">
-              <a class="plan" href="#pdf-maple-party">
-                <span class="thumb"><img src="../lab/assets/pdf-maple-party.webp" alt="" loading="lazy" decoding="async" /></span>
-                <span class="title">메이플스토리 - 파티 모집 게시판</span>
-                <span class="meta">기획서 PDF 보기 →</span>
-              </a>
-              <a class="plan" href="#pdf-maple-observatory">
-                <span class="thumb"><img src="../lab/assets/pdf-maple-observatory.webp" alt="" loading="lazy" decoding="async" /></span>
-                <span class="title">메이플스토리 - 월묘의 까막산 천문대</span>
-                <span class="meta">기획서 PDF 보기 →</span>
-              </a>
+            <div class="maple-plans" aria-labelledby="maple-plans-title">
+              <h4 id="maple-plans-title">이 게임에서 기획한 것</h4>
+              <div class="plan-grid">
+                <a class="plan" href="#pdf-maple-party">
+                  <span class="thumb"><img src="../lab/assets/pdf-maple-party.webp" alt="" loading="lazy" decoding="async" /></span>
+                  <span class="title">메이플스토리 - 파티 모집 게시판</span>
+                  <span class="meta">기획서 PDF 보기 →</span>
+                </a>
+                <a class="plan" href="#pdf-maple-observatory">
+                  <span class="thumb"><img src="../lab/assets/pdf-maple-observatory.webp" alt="" loading="lazy" decoding="async" /></span>
+                  <span class="title">메이플스토리 - 월묘의 까막산 천문대</span>
+                  <span class="meta">기획서 PDF 보기 →</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -509,7 +517,7 @@
       <ul class="stat-strip reveal" aria-label="플레이 요약">
         <li><strong>79<small>종</small></strong><span>플레이한 게임 · 메인 게임 포함, 중복 제외</span></li>
         <li><strong>4</strong><span>플랫폼 · PC · 모바일 · 닌텐도 · PlayStation</span></li>
-        <li><strong>10<small>년</small></strong><span>가장 오래 한 게임 · 메이플스토리</span></li>
+        <li><strong>10<small>년+</small></strong><span>가장 오래 한 게임(누적) · 메이플스토리</span></li>
         <li><strong>18</strong><span>장르 그룹</span></li>
       </ul>
 
@@ -564,12 +572,12 @@
         <h3 class="row-title"><span class="k">이 게임에서 만든 것</span>작업으로 이어진 게임</h3>
         <ul class="linked-list">
           <li class="linked-card" data-genre="main-mmorpg">
-            <button type="button" class="tile-btn" data-slug="maplestory" data-shape="portrait" data-name="메이플스토리" data-platform="PC" data-group="MMORPG" data-genre="main-mmorpg" data-rec="플레이 기간 10년" data-badge="기획서" data-links='[{"label":"파티 모집 게시판","href":"#pdf-maple-party"},{"label":"월묘의 까막산 천문대","href":"#pdf-maple-observatory"}]' aria-label="메이플스토리 자세히">
+            <button type="button" class="tile-btn" data-slug="maplestory" data-shape="portrait" data-name="메이플스토리" data-platform="PC" data-group="MMORPG" data-genre="main-mmorpg" data-rec="누적 10년 이상" data-badge="기획서" data-links='[{"label":"파티 모집 게시판","href":"#pdf-maple-party"},{"label":"월묘의 까막산 천문대","href":"#pdf-maple-observatory"}]' aria-label="메이플스토리 자세히">
               <span class="tile-cover"><img src="../lab/assets/games/covers/maplestory.webp" alt="" loading="lazy" decoding="async" width="360" height="480" draggable="false" /><span class="tile-badge">기획서</span></span>
             </button>
             <div class="lc-body">
               <strong>메이플스토리</strong>
-              <span class="tile-rec">플레이 기간 10년</span>
+              <span class="tile-rec">누적 10년 이상</span>
               <p class="lc-links"><a href="#pdf-maple-party">→ 파티 모집 게시판</a><a href="#pdf-maple-observatory">→ 월묘의 까막산 천문대</a></p>
             </div>
           </li>
