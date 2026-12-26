@@ -1465,13 +1465,14 @@ html[data-deco="line"] .section-label .ko::after { width: 44px; height: 4px; mar
 /* 19차 수정 16: 섹션 번호를 영문 소제목에서 빼서 제목(h2) 왼쪽 앞에 내어 걸기(hanging). 번호 30px/300, 차분한 강조색, 제목 첫 줄과 기준선 맞춤 */
 .section-label .ko .num {
   display: inline-block; font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: 1; vertical-align: baseline;  /* 제목과 같은 크기·굵기·서체 */
-  color: var(--num-color, #9aa3b2); font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
-  margin: 0 14px 0 0;  /* 수정 18: 내어 걸기 없이 제목 시작선 안에서 시작(영문 소제목·번호·밑줄 왼쪽 끝 일치), 모바일 동일 */
+  color: color-mix(in srgb, var(--accent) 72%, var(--text-3)); font-variant-numeric: tabular-nums; font-feature-settings: "tnum";  /* 수정 19: 차분한 강조색으로 복귀(03 어두운 블록은 밝은 강조색 기준) */
+  width: var(--num-w); margin: 0 14px 0 0; text-align: left;  /* 번호는 본문 시작선에서 시작, 폭 고정(두 자리)으로 섹션 간 일정 */
 }
-:root { --num-color: #9aa3b2; }                                           /* 라이트: 제목보다 옅은 진회색 */
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --num-color: #6f7a8a; } }
-:root[data-theme="dark"] { --num-color: #6f7a8a; }
-.dark-block { --num-color: #8a94a6; }                                     /* 03 어두운 블록 */
+/* 수정 19: 영문 소제목과 밑줄의 왼쪽 시작을 제목 글자 시작 위치(번호 폭 + 14px)에 맞춤. 번호 폭 = 제목 글자 크기 × 1.2 */
+.section-label { --num-w: calc(42px * 1.2); --title-x: calc(var(--num-w) + 14px); }
+.section-label .en { padding-left: var(--title-x); }
+html[data-deco="line"] .section-label .ko::after { margin-left: var(--title-x); }
+@media (max-width: 820px) { .section-label { --num-w: calc(32px * 1.2); } }
 
 /* 수정 18: 상단 고정 메뉴 — "연락하기" 버튼 제거. 1024px 이상에서는 비어 보이지 않게 섹션 메뉴를 오른쪽에 한 줄로(번호 없이, 13px) */
 @media (min-width: 1024px) {
