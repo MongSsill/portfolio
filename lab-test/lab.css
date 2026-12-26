@@ -1415,3 +1415,45 @@ html:not(.js) .platform-panel::before { content: attr(aria-labelledby); display:
 .linked-card .lc-links a { font-size: 13px; font-weight: 700; color: var(--accent); word-break: keep-all; }
 @media (max-width: 820px) { .linked-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .linked-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 19차 수정 14: 섹션 제목 강화(01~08 공통) — h2 42px/900, 영문 소제목 13.5px·번호 강조, 제목 위 여백 확대, 밑줄 비례 확대 */
+.section { padding-top: 112px; }
+main > .section:first-child { padding-top: 72px; }
+.section.compact { padding-top: 64px; }
+.section-label { margin-bottom: 36px; }
+.section-label .en { font-size: 13.5px; font-weight: 700; margin-bottom: 10px; }
+.section-label .en .num { font-size: 15px; font-weight: 800; margin-right: 12px; }
+.section-label .ko { font-size: 42px; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }  /* 주인 피드백: 굵기 한 단계 낮춤(기존 800 → 700) */
+html[data-deco="line"] .section-label .ko::after { width: 44px; height: 4px; margin-top: 18px; }
+@media (max-width: 820px) {
+  .section { padding-top: 76px; }
+  main > .section:first-child { padding-top: 48px; }
+  .section.compact { padding-top: 48px; }
+  .section-label { margin-bottom: 26px; }
+  .section-label .ko { font-size: 32px; }
+  html[data-deco="line"] .section-label .ko::after { width: 36px; margin-top: 14px; }
+}
+
+/* 수정 14: 메이플 카드 강조 — 카드↔통계 띠 56px, 배너 오른쪽 큰 숫자 블록, 소제목 17.5px + 강조색 세로 막대, 기획서 썸네일 강조 테두리 + 배지 */
+#gamelog .game-card.featured.banner { margin-bottom: 38px; }   /* + 통계 띠 margin-top 18px = 56px */
+.game-card.featured.banner .hero-body { justify-content: space-between; gap: 24px; }
+.game-card.featured.banner .hero-text { flex: 1 1 auto; }
+.hero-nums { list-style: none; margin: 0; padding: 4px 0 4px 28px; display: flex; gap: 32px; flex: 0 0 auto; border-left: 1px solid rgba(255,255,255,.22); color: #fff; }
+.hero-nums li { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.hero-nums strong { font-size: 56px; font-weight: 900; line-height: 1; letter-spacing: -.03em; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.hero-nums strong small { font-size: 24px; font-weight: 800; margin-left: 3px; letter-spacing: -.01em; }
+.hero-nums span { font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,.82); word-break: keep-all; }
+.game-card.featured.banner .maple-gallery h4, .maple-plans h4 { font-size: 17.5px; font-weight: 800; line-height: 1.2; letter-spacing: -.01em; padding-left: 12px; border-left: 4px solid var(--accent); margin: 0 0 12px; }
+.plan { border: 1.5px solid color-mix(in srgb, var(--accent) 55%, var(--border)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 8%, transparent); }
+.plan:hover, .plan:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.plan .thumb { position: relative; }
+.plan-badge { position: absolute; left: 8px; top: 8px; font-size: 12px; font-weight: 800; letter-spacing: .02em; padding: 3px 9px; border-radius: 6px; background: var(--accent); color: var(--on-accent); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+@media (max-width: 1023px) { .hero-nums strong { font-size: 44px; } .hero-nums strong small { font-size: 20px; } .hero-nums { gap: 22px; padding-left: 20px; } }
+@media (max-width: 640px) {
+  /* 390: 숫자 블록이 배너 글 아래로 내려가 2열 */
+  .game-card.featured.banner .hero-body { flex-wrap: wrap; gap: 14px; }
+  .hero-nums { width: 100%; flex: 1 1 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 0 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.22); }
+  .hero-nums strong { font-size: 40px; } .hero-nums strong small { font-size: 18px; }
+  #gamelog .game-card.featured.banner { margin-bottom: 30px; }
+  .game-card.featured.banner .maple-gallery h4, .maple-plans h4 { font-size: 16px; }
+}
