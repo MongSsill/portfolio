@@ -1491,3 +1491,38 @@ html[data-deco="line"] .section-label .ko::after { margin-left: calc(-1 * var(--
 #ai-game .section-label { margin-bottom: 36px; }
 @media (max-width: 820px) { #ai-game .section-label { margin-bottom: 26px; } }
 @media (min-width: 821px) { .ai-heading .growth-link { padding-top: 12px; padding-bottom: 12px; } }  /* 링크 높이를 제목 줄(50px) 이하로 맞춰 03의 제목→설명글 간격도 14px */
+
+/* 19차 수정 22: 메이플 배너 왼쪽 블록 — 제목 36px, 키커 14px(+MMORPG 태그를 키커 줄에), 문장 17px, 아이콘 120px. 배너 높이는 250 → 240px 로 줄임 */
+.game-card.featured.banner .hero { min-height: 240px; }
+.game-card.featured.banner .hero-body { padding: 22px 28px 22px; gap: 22px; }
+.game-card.featured.banner .hero-logo { width: 120px; height: 120px; border-radius: 14px; }
+.game-card.featured.banner .hero-text { gap: 6px; }
+.game-card.featured.banner .hero .kicker { font-size: 14px; letter-spacing: .1em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.game-card.featured.banner .hero .kicker .tag { font-size: 13px; padding: 2px 9px; letter-spacing: .02em; text-transform: none; line-height: 1.5; }
+.game-card.featured.banner h3 { font-size: 36px; line-height: 1.12; }
+.game-card.featured.banner .lead { font-size: 17px; line-height: 1.5; margin-top: 2px; }
+@media (max-width: 640px) {
+  .game-card.featured.banner .hero-body { padding: 18px 16px 16px; gap: 12px; }
+  .game-card.featured.banner .hero-logo { width: 80px; height: 80px; }
+  .game-card.featured.banner .hero .kicker { font-size: 13px; }
+  .game-card.featured.banner h3 { font-size: 30px; }
+  .game-card.featured.banner .lead { font-size: 15px; }
+}
+
+/* 수정 22 추가: 숫자 블록 — 굵기 800, 단위는 작게 연파랑, 라벨 더 밝게, 카운트업 중 폭 고정(tabular-nums + 자릿수 고정 폭) */
+.hero-nums strong { font-weight: 800; }
+.hero-nums strong .n { display: inline-block; min-width: calc(var(--d, 2) * 1ch); text-align: right; font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.hero-nums strong small { font-size: 20px; font-weight: 700; color: #a8c4ff; margin-left: 4px; }
+.hero-nums span { color: rgba(255,255,255,.92); }
+
+/* 수정 23: 번호·제목 크기 차등 — 제목 h2 38px(모바일 28px), 번호는 42px(모바일 32px) 유지, 굵기 700 동일, 기준선 맞춤. 내어 걸기 폭은 번호 폭(42×1.2) 기준 그대로. 03 with AI 는 제목과 같은 38px(상속). 메이플 카드 제목 36 → 32px(모바일 26px) */
+.section-label .ko { font-size: 38px; }
+.section-label .ko .num { font-size: 42px; }
+.game-card.featured.banner h3 { font-size: 32px; }
+@media (max-width: 820px) {
+  .section-label .ko { font-size: 28px; }
+  .section-label .ko .num { font-size: 32px; }
+}
+@media (max-width: 640px) {
+  .game-card.featured.banner h3 { font-size: 26px; }
+}

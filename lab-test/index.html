@@ -378,14 +378,13 @@
           <div class="hero-body">
             <img class="hero-logo" src="../lab/assets/games/maplestory.webp" alt="메이플스토리 공식 대표 이미지" width="400" height="400" loading="lazy" decoding="async" />
             <div class="hero-text">
-              <p class="kicker">가장 오래 한 게임</p>
+              <p class="kicker">가장 오래 한 게임 <span class="tag">MMORPG</span></p>
               <h3>메이플스토리</h3>
-              <div class="row"><span class="tag">MMORPG</span></div>
               <p class="lead">지속적인 플레이로 엔드 콘텐츠까지 도전해 왔습니다.</p>
             </div>
             <ul class="hero-nums" aria-label="메이플스토리 기록 요약">
-              <li><strong data-maple-period>10<small>년+</small></strong><span>2003년부터 누적</span></li>
-              <li><strong>2000<small>일</small></strong><span>출석 업적</span></li>
+              <li><strong data-maple-period><span class="n" data-count="10" style="--d: 2">10</span><small>년+</small></strong><span>2003년부터 누적</span></li>
+              <li><strong><span class="n" data-count="2000" style="--d: 4">2000</span><small>일</small></strong><span>출석 업적</span></li>
             </ul>
           </div>
         </div>
@@ -2478,6 +2477,38 @@
     fitGenreBar(); window.addEventListener('resize', fitGenreBar);
   }
 })();
+
+  // 수정 22: 메이플 배너 숫자 카운트업(화면에 들어올 때 한 번, 약 1초, ease-out). prefers-reduced-motion 이면 즉시 최종값
+  (function () {
+    var nums = document.querySelectorAll('.hero-nums .n[data-count]');
+    if (!nums.length) return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var done = false;
+    function run() {
+      if (done) return; done = true;
+      nums.forEach(function (el) {
+        var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+        if (reduceMotion || !window.requestAnimationFrame) { el.textContent = String(target); return; }
+        var dur = 1000, start = null;
+        function frame(ts) {
+          if (start === null) start = ts;
+          var t = Math.min(1, (ts - start) / dur);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = String(Math.round(target * eased));
+          if (t < 1) requestAnimationFrame(frame); else el.textContent = String(target);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(frame);
+      });
+    }
+    var host = document.querySelector('.hero-nums');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { run(); io.disconnect(); }
+      }, { threshold: 0.4 });
+      io.observe(host);
+    } else { run(); }
+  })();
 </script>
 </body>
 </html>
