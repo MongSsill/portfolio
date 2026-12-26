@@ -1579,3 +1579,6 @@ html[data-deco="line"] .section-label .ko::after { margin-left: calc(-1 * var(--
 .maple-timeline .now .items li { font-weight: 400; }
 /* 수정 31: 06 제목 "게임 밖 활동" 글자 잉크 아래 끝 ↔ 탭 줄 위 끝을 탭 줄 아래 끝 ↔ 사진 상자 위 끝(24px)과 같게. 실측: 잉크 아래 끝→탭 38.4px(상자 기준 33px) → 제목 여백 33 → 19px 로 잉크 기준 약 24px. 모바일 26px 은 그대로 */
 @media (min-width: 821px) { #beyond .section-label { margin-bottom: 19px; } }
+
+/* 수정 32: 타임라인 "현재" 아래 라벨 색을 일반 라벨과 같게(var(--text) → var(--text-2)). 굵기·크기는 이미 동일(400/13.5px) */
+.maple-timeline .now .items li { color: var(--text-2); }
