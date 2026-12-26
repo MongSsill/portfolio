@@ -1526,3 +1526,36 @@ html[data-deco="line"] .section-label .ko::after { margin-left: calc(-1 * var(--
 @media (max-width: 640px) {
   .game-card.featured.banner h3 { font-size: 26px; }
 }
+
+/* 수정 24: 게임 밖 활동 캐러셀 사진 왼쪽 시작점을 챕터 탭 줄 왼쪽 끝(본문 시작선)에 맞춤. 왼쪽으로 내보내는 폭 = 화살표 52px + 64px = 116px(단, 화살표가 화면 끝에서 24px 이상 떨어지도록 (100vw-1000px)/2 로 제한 → 1024~1279 는 그 폭만큼만). 오른쪽(--out/--room)은 그대로. 사진 폭은 줄지 않고 왼쪽으로 넓어짐 */
+@media (min-width: 1024px) {
+  .beyond-car { --out-left: min(calc(var(--arrow) + 64px), calc((100vw - 1000px) / 2)); margin-left: calc(-1 * var(--out-left)); }
+}
+
+/* 수정 26: 배너 숫자 — 수정 22 추가의 `.hero-nums span` 라벨 규칙이 숫자 span(.n)에도 걸려 13.5px 로 작아졌던 것을 바로잡음(라벨은 li 직속 span 으로 한정). 숫자 60px/800, 단위 24px, 라벨 14px. 고정 폭은 tabular-nums 자릿수 폭과 같아 글자가 눌리지 않음 */
+.hero-nums li > span { font-size: 14px; font-weight: 600; color: rgba(255,255,255,.92); }
+.hero-nums strong { font-size: 60px; font-weight: 800; letter-spacing: -.03em; }
+.hero-nums strong .n { font-size: inherit; font-weight: inherit; color: inherit; line-height: inherit; vertical-align: baseline; }
+.hero-nums strong small { font-size: 24px; }
+@media (max-width: 1023px) { .hero-nums strong { font-size: 48px; } .hero-nums strong small { font-size: 20px; } }
+@media (max-width: 640px) { .hero-nums strong { font-size: 44px; } .hero-nums strong small { font-size: 18px; } }
+
+/* 수정 25: 번호 육안 바닥선 보정 — 3배 확대 실측에서 숫자 잉크 아래 끝이 한글 제목 글자 아래 끝보다 1440 에서 3px, 390 에서 2.3px 위에 있어 번호를 그만큼 내림(기준선은 그대로, position 으로만 이동) */
+.section-label .ko .num { position: relative; top: 3px; }
+@media (max-width: 820px) { .section-label .ko .num { top: 2px; } }
+
+/* 수정 27: 숫자 블록 계단 배치 — 각 칸은 설명 글(위) → 큰 숫자(아래), 숫자는 --stair 만큼 오른쪽으로 내밀어 설명 글 오른쪽 끝을 넘김. 두 칸 같은 규칙, 숫자 폭 고정이라 카운트업 중 위치 불변 */
+.hero-nums { --stair: 28px; }
+.hero-nums li { align-items: flex-start; gap: 4px; }
+.hero-nums li > span { order: 0; padding-left: 0; }
+.hero-nums li > strong { order: 1; margin-left: var(--stair); }
+@media (max-width: 640px) {
+  .hero-nums { --stair: 14px; }
+  .hero-nums strong { font-size: 40px; } .hero-nums strong small { font-size: 17px; }
+}
+
+/* 수정 28: 메이플스토리 메인 카드(#game-maplestory) 안 모든 글씨를 메이플스토리체(넥슨, 2017, FONTRIX 제작)로. 주인 지시로 Light·Bold 를 KS X 1001 한글 2350자 + ASCII/Latin-1 + 기호로 서브셋한 woff2 셀프 호스팅(원본 OTF 는 저장소에 넣지 않음; 넥슨 배포 조건: 무료·상업 사용·웹 임베딩 허용, 폰트 파일 수정·편집 후 재배포는 금지 조항 있음 → 주인 확인 하에 적용), font-display: swap, 폴백은 기존 서체.
+   굵기는 Light(300)·Bold(700) 둘뿐 → 기존 500 이하는 Light, 600 이상은 Bold 로 매핑되어 위계 유지. 카드 밖(통계 띠·다른 섹션)은 그대로 */
+@font-face { font-family: "Maplestory"; src: url("assets/fonts/MaplestoryOTFLight.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Maplestory"; src: url("assets/fonts/MaplestoryOTFBold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+#game-maplestory, #game-maplestory * { font-family: "Maplestory", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif; }
