@@ -1257,7 +1257,7 @@ html:not(.js) .platform-panel::before { content: attr(aria-labelledby); display:
 /* 19차: 03 섹션 제목 연출 A안 — "기획을 구현으로"는 기존 제목 스타일, "with AI"만 강조색 + 영문 서체 + 살짝 기울임 */
 .section-label .ko .with-ai {
   font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, "Pretendard Variable", sans-serif;
-  font-style: italic; font-weight: 700; letter-spacing: 0; color: var(--dk-accent); padding-right: .08em;
+  font-style: italic; font-weight: 700; letter-spacing: 0; color: var(--dk-accent); padding-right: .08em; white-space: nowrap;  /* "with AI"가 줄에서 갈라지지 않게 */
 }
 
 /* 19차 수정 10: 메이플스토리 메인 카드 = 가로 배너 + 타임라인.
@@ -1464,11 +1464,11 @@ html[data-deco="line"] .section-label .ko::after { width: 44px; height: 4px; mar
 
 /* 19차 수정 16: 섹션 번호를 영문 소제목에서 빼서 제목(h2) 왼쪽 앞에 내어 걸기(hanging). 번호 30px/300, 차분한 강조색, 제목 첫 줄과 기준선 맞춤 */
 .section-label .ko .num {
-  display: inline-block; font-size: 30px; font-weight: 300; letter-spacing: 0; line-height: 1; vertical-align: baseline;
+  display: inline-block; font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: 1; vertical-align: baseline;  /* 주인 정정: 제목과 같은 크기(42px)·굵기(700)·서체, 구분은 색으로만 */
   color: color-mix(in srgb, var(--accent) 72%, var(--text-3)); font-variant-numeric: tabular-nums; font-feature-settings: "tnum";
-  width: 1.3em; margin-left: calc(-1.3em - 16px); margin-right: 16px; text-align: right;
+  width: 1.2em; margin-left: calc(-1.2em - 16px); margin-right: 16px; text-align: right;
 }
 @media (max-width: 1199px) {
   /* 좁은 화면: 왼쪽 여백이 없어 내어 걸지 않고 제목 앞에 작게 */
-  .section-label .ko .num { font-size: 18px; font-weight: 400; width: auto; margin: 0 10px 0 0; text-align: left; }
+  .section-label .ko .num { width: auto; margin: 0 12px 0 0; text-align: left; }  /* 인라인(≤1199): 제목과 같은 크기·굵기 */
 }
