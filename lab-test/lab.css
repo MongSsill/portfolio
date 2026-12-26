@@ -1485,3 +1485,9 @@ html[data-deco="line"] .section-label .ko::after { margin-left: calc(-1 * var(--
 @media (min-width: 1024px) {
   .nav-right { display: none; }
 }
+
+/* 19차 수정 21: 섹션 제목 밑줄 제거(html[data-deco="line"] 해제). 제목→설명글 14px, 제목/설명글→내용 36px(모바일 26px)로 모든 섹션 동일 */
+.section-label .desc { margin-top: 14px; }
+#ai-game .section-label { margin-bottom: 36px; }
+@media (max-width: 820px) { #ai-game .section-label { margin-bottom: 26px; } }
+@media (min-width: 821px) { .ai-heading .growth-link { padding-top: 12px; padding-bottom: 12px; } }  /* 링크 높이를 제목 줄(50px) 이하로 맞춰 03의 제목→설명글 간격도 14px */
