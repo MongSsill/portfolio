@@ -1183,7 +1183,7 @@ html:not(.js) .platform-panel::before { content: attr(aria-labelledby); display:
 @media (min-width: 1024px) {
   #ai-game .section-label, #ai-game .ai-list {
     --ai-w: min(80vw, 1320px);
-    --ai-reserve: 100px;                 /* 1024~1279: 번호만 보이는 목차(폭 66px + 우측 18px) + 여유 */
+    --ai-reserve: 132px;                 /* 1024~1279: 번호만 보이는 목차(폭 66px + 우측 18px) + 여백 48px */
     --col-pad-right: 96px;               /* 이 구간의 본문 padding-right 전체값 (기존 규칙, 기본은 24px) */
     --col-left: calc((100vw - 1000px) / 2 + 24px);                            /* 본문 컬럼 왼쪽 시작선 */
     --col-right: calc(100vw - (100vw - 1000px) / 2 - var(--col-pad-right));  /* 본문 컬럼 오른쪽 끝 */
@@ -1195,13 +1195,13 @@ html:not(.js) .platform-panel::before { content: attr(aria-labelledby); display:
   #ai-game .section-label { margin-bottom: 30px; }
 }
 @media (min-width: 1280px) {
-  #ai-game .section-label, #ai-game .ai-list { --ai-reserve: 231px; --col-pad-right: 80px; }   /* 라벨까지 보이는 목차(폭 187px + 우측 28px) + 여유 */
+  #ai-game .section-label, #ai-game .ai-list { --ai-reserve: 263px; --col-pad-right: 80px; }   /* 라벨까지 보이는 목차(폭 187px + 우측 28px) + 여백 48px */
 }
 @media (min-width: 1400px) {
   #ai-game .section-label, #ai-game .ai-list { --col-pad-right: 24px; }
 }
 
-/* 19차 수정 5: Chain Echo 메인 블록 위 + 출처 칩 + 소제목 + 게임 1·2에서 위로 모이는 화살표 */
+/* 19차 수정 5·6: Chain Echo 메인 블록 위 + 출처 칩 + 소제목 + 삼각형 배치(아래 왼쪽 게임 1, 아래 오른쪽 게임 2)와 위로 모이는 화살표 */
 .fg-sources { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .fg-sources li {
   display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 12px; border-radius: 999px;
@@ -1209,19 +1209,53 @@ html:not(.js) .platform-panel::before { content: attr(aria-labelledby); display:
   color: var(--dk-text); font-size: 13px; font-weight: 600; line-height: 1.5; word-break: keep-all;
 }
 .fg-sources li b { color: var(--dk-accent); font-weight: 800; white-space: nowrap; }
-.ai-sub { padding: 8px 4px 0; }
-.ai-sub h4 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; color: #fff; }
-.ai-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 24px; margin: -10px 0 -6px; color: var(--dk-accent); }
-.ai-flow .flow-lines { grid-column: 1 / -1; position: relative; height: 72px; }
-.ai-flow .flow-lines::before { /* 위쪽 ▲: Chain Echo 를 가리킴 */
-  content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%);
-  border-left: 7px solid transparent; border-right: 7px solid transparent; border-bottom: 10px solid currentColor;
+/* 화살표: 게임 1·2 상단 가운데에서 출발해 가운데로 합쳐진 뒤 ▲로 Chain Echo 를 가리킴 */
+.ai-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px var(--ai-gap, 72px); margin: 8px 0 0; color: var(--dk-accent); }
+.ai-flow .flow-lines { grid-column: 1 / -1; position: relative; height: 120px; }
+.ai-flow .flow-lines::before { /* 위쪽 ▲ */
+  content: ""; position: absolute; left: 50%; top: 2px; transform: translateX(-50%);
+  border-left: 11px solid transparent; border-right: 11px solid transparent; border-bottom: 16px solid currentColor;
 }
-.ai-flow svg { display: block; width: 100%; height: 100%; overflow: visible; opacity: .9; }
-.ai-flow .flow-label { margin: 0; text-align: center; font-size: 13px; line-height: 1.5; color: var(--dk-text-2); word-break: keep-all; text-wrap: balance; }
+.ai-flow svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ai-flow .flow-label {
+  position: relative; margin: 0; padding-top: 16px; text-align: center; font-size: 19px; line-height: 1.45; font-weight: 700; color: #fff;
+  word-break: keep-all; text-wrap: balance;
+}
+.ai-flow .flow-label::before { /* 출발점 표시: 각 블록 위 가운데의 점 */
+  content: ""; position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; border-radius: 50%; transform: translateX(-50%);
+  background: var(--dk-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--dk-accent) 28%, transparent);
+}
 .ai-flow .flow-label b { color: var(--dk-accent); font-weight: 800; white-space: nowrap; }
+/* 삼각형 아래 두 블록: 가운데에 화살표가 지나갈 여백(--ai-gap)을 두고, 여유가 있으면 양옆으로 Chain Echo 폭보다 더 나감(--ai-ext). 우측 목차 앞에서 멈춤 */
+.ai-pair { --ai-gap: 72px; gap: 24px var(--ai-gap); container: ai-pair / inline-size; align-items: stretch; }
+@media (min-width: 1024px) {
+  #ai-game .ai-pair, #ai-game .ai-flow {
+    --ai-ext: max(0px, min(min(var(--col-left), var(--ai-left)) - 16px, 100vw - var(--ai-reserve) - var(--ai-right)));
+    margin-left: calc(-1 * var(--ai-ext)); margin-right: calc(-1 * var(--ai-ext));
+  }
+}
+/* 블록 폭이 충분하면(블록당 640px 이상) 19차 이전 lab/ 방식대로 블록 안에서 그림 | 설명을 가로로 놓음. 그보다 좁으면 블록 안은 세로(서브그리드 줄맞춤) 유지 */
+@container ai-pair (min-width: 1352px) {
+  .ai-pair .ai-card, .ai-pair .ai-card.portrait {
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); grid-row: auto; grid-template-rows: none; gap: 28px; row-gap: 28px;
+    align-items: center; align-content: center;
+  }
+  .ai-pair .ai-card.portrait { grid-template-columns: minmax(0, .85fr) minmax(300px, 1.15fr); }
+  .ai-pair .ai-card .info { display: block; padding: 6px 4px 2px 0; }
+  .ai-pair .ai-card .shots { margin-bottom: 0; }
+  .ai-pair .road-carousel { --road-height: clamp(295px, 42vw, 440px); }
+  .ai-pair .ai-card .split { margin: 14px 0 4px; }
+  .ai-pair .ai-card .actions { margin-top: 16px; }
+}
 @media (max-width: 900px) {
   .ai-flow { display: none; }   /* 1열에서는 화살표를 숨기고 출처 칩이 연결 역할 */
-  .ai-sub { padding-top: 4px; }
+  .ai-pair { gap: 24px; }
   .fg-sources li { font-size: 12.5px; }
+}
+
+
+/* 19차: 03 섹션 제목 연출 A안 — "기획을 구현으로"는 기존 제목 스타일, "with AI"만 강조색 + 영문 서체 + 살짝 기울임 */
+.section-label .ko .with-ai {
+  font-family: "Segoe UI", "Helvetica Neue", Helvetica, Arial, "Pretendard Variable", sans-serif;
+  font-style: italic; font-weight: 700; letter-spacing: 0; color: var(--dk-accent); padding-right: .08em;
 }
