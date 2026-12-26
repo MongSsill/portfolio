@@ -171,7 +171,7 @@
             <span>AI와의 성장 과정 보기 <span class="growth-arrow" aria-hidden="true">↗</span></span>
           </a>
         </div>
-        <p class="desc">카피 게임(길 건너기) → 인상적인 게임의 시스템(태그 보스전) → 창작 게임(Chain Echo) 순서로 만든 세 종류의 게임입니다.</p>
+        <p class="desc">카피 게임(길 건너기) → 인상적인 게임의 시스템(태그 보스전) → 창작 게임(Chain Echo) 순서로 만든 세 종류의 게임입니다. 두 번의 구현 연습이 하나의 창작 게임으로 이어졌습니다.</p>
       </div>
       <div class="section-body ai-list">
         <!-- 게임 3: 창작 게임 (피처드) -->
@@ -180,6 +180,10 @@
             <p class="kicker">게임 3 · 창작 게임 · 비영리 <span class="badge-original">창작</span></p>
             <h3 class="fg-title">Chain Echo</h3>
             <p class="fg-pitch">세 캐릭터의 기술을 태그로 연결하고, PERFECT 태그로 에코 공격과 연계 보상을 얻는 2D 도트 액션 플랫포머.</p>
+            <ul class="fg-sources" aria-label="앞선 두 게임에서 가져온 것">
+              <li><b>게임 1에서</b> AI 게임 개발 환경 조성 · 간단한 게임으로 테스트</li>
+              <li><b>게임 2에서</b> 패링 · 교체 전투 시스템</li>
+            </ul>
           </header>
 
           <div class="fg-media">
@@ -244,6 +248,18 @@
           </div>
         </article>
 
+        <div class="ai-sub reveal">
+          <h4 id="ai-sub-title">Chain Echo가 나오기까지</h4>
+        </div>
+        <div class="ai-flow reveal" aria-describedby="ai-sub-title">
+          <div class="flow-lines" aria-hidden="true">
+            <svg viewBox="0 0 1000 72" preserveAspectRatio="none" focusable="false">
+              <path d="M500 10 V26 M500 26 L250 72 M500 26 L750 72" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+            </svg>
+          </div>
+          <p class="flow-label"><b>게임 1에서</b> AI 게임 개발 환경 조성 · 간단한 게임으로 테스트</p>
+          <p class="flow-label"><b>게임 2에서</b> 패링 · 교체 전투 시스템</p>
+        </div>
 
         <div class="ai-pair">
         <article class="ai-card portrait reveal">
@@ -557,13 +573,13 @@
             </div>
           </li>
           <li class="linked-card is-square" data-genre="mobile-수집형-rpg">
-            <button type="button" class="tile-btn" data-slug="mongil-stardive" data-shape="square" data-name="몬길: STAR DIVE" data-platform="모바일" data-group="수집형 RPG" data-genre="mobile-수집형-rpg" data-badge="AI 게임" data-links='[{"label":"패링 및 교체 시스템 참고","href":"#ai-game"},{"label":"창작 게임 ‘Chain Echo’","href":"#chain-echo"}]' aria-label="몬길: STAR DIVE 자세히">
+            <button type="button" class="tile-btn" data-slug="mongil-stardive" data-shape="square" data-name="몬길: STAR DIVE" data-platform="모바일" data-group="수집형 RPG" data-genre="mobile-수집형-rpg" data-badge="AI 게임" data-links='[{"label":"패링 및 교체 시스템 참고","href":"#ai-game"}]' aria-label="몬길: STAR DIVE 자세히">
               <span class="tile-cover"><img src="../lab/assets/games/covers/mongil-stardive.webp" alt="" loading="lazy" decoding="async" width="360" height="480" draggable="false" /><span class="tile-badge">AI 게임</span></span>
             </button>
             <div class="lc-body">
               <strong>몬길: STAR DIVE</strong>
               
-              <p class="lc-links"><a href="#ai-game">→ 패링 및 교체 시스템 참고</a><a href="#chain-echo">→ 창작 게임 ‘Chain Echo’</a></p>
+              <p class="lc-links"><a href="#ai-game">→ 패링 및 교체 시스템 참고</a></p>
             </div>
           </li>
           <li class="linked-card" data-genre="rhythm">
@@ -924,7 +940,7 @@
   </button>
 </li>
 <li class="tile is-square is-linked" data-genre="mobile-수집형-rpg">
-  <button type="button" class="tile-btn" data-slug="mongil-stardive" data-shape="square" data-name="몬길: STAR DIVE" data-platform="모바일" data-group="수집형 RPG" data-genre="mobile-수집형-rpg" data-badge="AI 게임" data-links='[{"label":"패링 및 교체 시스템 참고","href":"#ai-game"},{"label":"창작 게임 ‘Chain Echo’","href":"#chain-echo"}]' aria-label="몬길: STAR DIVE 자세히">
+  <button type="button" class="tile-btn" data-slug="mongil-stardive" data-shape="square" data-name="몬길: STAR DIVE" data-platform="모바일" data-group="수집형 RPG" data-genre="mobile-수집형-rpg" data-badge="AI 게임" data-links='[{"label":"패링 및 교체 시스템 참고","href":"#ai-game"}]' aria-label="몬길: STAR DIVE 자세히">
     <span class="tile-cover"><img src="../lab/assets/games/covers/mongil-stardive.webp" alt="" loading="lazy" decoding="async" width="360" height="480" draggable="false" /><span class="tile-badge">AI 게임</span></span>
     <span class="tile-name">몬길: STAR DIVE</span>
     
@@ -1043,7 +1059,7 @@
   </button>
 </li>
 <li class="tile is-square is-linked is-dup" data-genre="mobile-수집형-rpg" aria-hidden="true">
-  <button type="button" class="tile-btn" data-slug="mongil-stardive" data-shape="square" data-name="몬길: STAR DIVE" data-platform="모바일" data-group="수집형 RPG" data-genre="mobile-수집형-rpg" data-badge="AI 게임" data-links='[{"label":"패링 및 교체 시스템 참고","href":"#ai-game"},{"label":"창작 게임 ‘Chain Echo’","href":"#chain-echo"}]' tabindex="-1" aria-label="몬길: STAR DIVE 자세히">
+  <button type="button" class="tile-btn" data-slug="mongil-stardive" data-shape="square" data-name="몬길: STAR DIVE" data-platform="모바일" data-group="수집형 RPG" data-genre="mobile-수집형-rpg" data-badge="AI 게임" data-links='[{"label":"패링 및 교체 시스템 참고","href":"#ai-game"}]' tabindex="-1" aria-label="몬길: STAR DIVE 자세히">
     <span class="tile-cover"><img src="../lab/assets/games/covers/mongil-stardive.webp" alt="" loading="lazy" decoding="async" width="360" height="480" draggable="false" /><span class="tile-badge">AI 게임</span></span>
     <span class="tile-name">몬길: STAR DIVE</span>
     
