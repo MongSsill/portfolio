@@ -1381,7 +1381,7 @@ html:not(.js) .platform-panel::before { content: attr(aria-labelledby); display:
 @media (min-width: 1400px) { .beyond-car { --col-right: calc(50vw + 476px); grid-template-columns: minmax(0, 2.2fr) minmax(265px, 1fr); } }
 .carousel.big.chapters .track { overflow: hidden; border-radius: inherit; }
 .carousel.big.chapters .car-btn {
-  top: 50%; width: 52px; height: 52px; font-size: 28px; border: 1px solid var(--border-strong); background: var(--card); color: var(--text);
+  top: 50%; width: 52px; height: 52px; font-size: 28px; border: 1px solid var(--border-strong); background: var(--car-btn-bg, #f1f3f5); color: var(--text);  /* 흰 배경에서 가시성: 옅은 회색 채움(다크는 --car-btn-bg) */
   box-shadow: var(--shadow); transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .15s ease, opacity .15s ease;
 }
 .carousel.big.chapters .car-btn.prev { left: 0; }
@@ -1457,3 +1457,8 @@ html[data-deco="line"] .section-label .ko::after { width: 44px; height: 4px; mar
   #gamelog .game-card.featured.banner { margin-bottom: 30px; }
   .game-card.featured.banner .maple-gallery h4, .maple-plans h4 { font-size: 16px; }
 }
+
+/* 게임 밖 활동 화살표 원 배경: 라이트 #f1f3f5, 다크는 카드보다 살짝 밝은 톤 */
+:root { --car-btn-bg: #f1f3f5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --car-btn-bg: #1c2129; } }
+:root[data-theme="dark"] { --car-btn-bg: #1c2129; }
