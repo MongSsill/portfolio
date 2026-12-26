@@ -163,7 +163,7 @@
   <div class="dark-block" id="ai-game">
     <section class="section wrap reveal">
       <div class="section-label">
-        <p class="en"><span class="num">03</span>Games Made with AI</p>
+        <p class="en"><span class="num">03</span>with AI</p>
         <div class="ai-heading">
           <h2 class="ko">기획을 구현으로 <em class="with-ai">with AI</em></h2>
           <a class="growth-link" href="https://claude.ai/artifact/Q7hrUpb6ytYvDwqR7nPa7R" target="_blank" rel="noopener" aria-label="AI와의 성장 과정 보기 (새 탭)">
@@ -450,14 +450,25 @@
     <div class="section-body">
 
       <!-- 메인 게임 (가장 오래 한 게임) -->
-      <article class="game-card featured compact reveal" id="game-maplestory" data-genre="main-mmorpg">
-        <div class="art"><img src="../lab/assets/games/maplestory.webp" alt="메이플스토리 공식 대표 이미지" loading="lazy" /></div>
+      <article class="game-card featured banner reveal" id="game-maplestory" data-genre="main-mmorpg">
+        <div class="art">
+          <img class="art-bg" src="../lab/assets/games/maplestory.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          <img src="../lab/assets/games/maplestory.webp" alt="메이플스토리 공식 대표 이미지" loading="lazy" />
+        </div>
         <div class="body">
           <p class="kicker">가장 오래 한 게임</p>
           <h3>메이플스토리</h3>
           <div class="row"><span class="tag">MMORPG</span><span class="record">플레이 기간 10년</span></div>
+          <p class="lead">지속적인 플레이로 엔드 콘텐츠까지 도전해 왔습니다.</p>
+          <ul class="maple-stats" aria-label="메이플스토리 기록">
+            <li><strong>10<small>년</small></strong><span>플레이 기간</span></li>
+            <li><strong>2000<small>일</small></strong><span>출석 업적</span></li>
+            <li><strong class="txt">하드 발드릭스</strong><span>최상위 보스 격파</span></li>
+            <li><strong class="txt">데스티니 무기</strong><span>획득</span></li>
+            <li><strong>2<small>건</small></strong><span>기획서</span></li>
+          </ul>
           <div class="maple-gallery" aria-labelledby="maple-gallery-title">
-            <h4 id="maple-gallery-title">5년의 기록</h4>
+            <h4 id="maple-gallery-title">최근 5년의 기록</h4>
             <div class="maple-photos" data-photo-gallery>
               <figure data-caption="">
                 <button type="button" class="photo-btn" aria-label="메이플스토리 플레이 스크린샷 1 크게 보기">
@@ -475,9 +486,22 @@
                 </button>
               </figure>
             </div>
-            <p>지속적인 플레이로 엔드 콘텐츠까지 도전해 왔습니다.</p>
           </div>
-          <p class="link"><span class="k">이 게임에서 만든 것</span><a href="#pdf-maple-party">파티 모집 게시판</a><a href="#pdf-maple-observatory">월묘의 까막산 천문대</a></p>
+          <div class="maple-plans" aria-labelledby="maple-plans-title">
+            <h4 id="maple-plans-title">이 게임에서 기획한 것</h4>
+            <div class="plan-grid">
+              <a class="plan" href="#pdf-maple-party">
+                <span class="thumb"><img src="../lab/assets/pdf-maple-party.webp" alt="" loading="lazy" decoding="async" /></span>
+                <span class="title">메이플스토리 - 파티 모집 게시판</span>
+                <span class="meta">기획서 PDF 보기 →</span>
+              </a>
+              <a class="plan" href="#pdf-maple-observatory">
+                <span class="thumb"><img src="../lab/assets/pdf-maple-observatory.webp" alt="" loading="lazy" decoding="async" /></span>
+                <span class="title">메이플스토리 - 월묘의 까막산 천문대</span>
+                <span class="meta">기획서 PDF 보기 →</span>
+              </a>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -1755,6 +1779,11 @@
       <h2 class="ko">게임 밖 활동</h2>
     </div>
     <div class="section-body">
+      <div class="beyond-tabs" role="tablist" aria-label="챕터 바로 가기">
+        <button type="button" class="gchip btab is-on" role="tab" aria-selected="true" data-chapter="0">현장의 기록</button>
+        <button type="button" class="gchip btab" role="tab" aria-selected="false" data-chapter="1">경험의 확장</button>
+        <button type="button" class="gchip btab" role="tab" aria-selected="false" data-chapter="2">소비자를 넘어 생산자로</button>
+      </div>
       <div class="beyond-car chapters" id="beyond-car">
         <div class="beyond-text">
           <p class="kicker">게임 밖에서</p>
@@ -2214,7 +2243,31 @@
     cEl.textContent = e.detail.index + 1;
     var text = beyond.querySelector('.beyond-text');
     text.classList.remove('swap'); void text.offsetWidth; text.classList.add('swap');
+    // 챕터 탭 활성 표시 + 첫/마지막 장에서 화살표 비활성
+    beyondTabs.forEach(function (t, i) { var on = i === e.detail.index; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+    beyondPrev.disabled = e.detail.index === 0;
+    beyondNext.disabled = e.detail.index === groups.length - 1;
   });
+  // 챕터 탭: 누르면 그 챕터로 전환하고 캐러셀을 상단 메뉴 아래로 부드럽게 스크롤
+  var beyondTabs = Array.prototype.slice.call(document.querySelectorAll('.beyond-tabs .btab'));
+  var beyondDots = beyond.querySelectorAll('.carousel .dots button');
+  var beyondPrev = beyond.querySelector('.carousel .car-btn.prev');
+  var beyondNext = beyond.querySelector('.carousel .car-btn.next');
+  function goChapter(i) {
+    if (beyondDots[i]) beyondDots[i].click();
+    var navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 60;
+    var top = beyond.getBoundingClientRect().top + window.scrollY - navH - 16;
+    window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  beyondTabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { goChapter(i); });
+    t.addEventListener('keydown', function (e) {
+      var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? beyondTabs.length - 1 : -1;
+      if (n < 0 || n >= beyondTabs.length) return;
+      e.preventDefault(); beyondTabs[n].focus(); goChapter(n);
+    });
+  });
+  beyondPrev.disabled = true;
 
   // ---- Chain Echo 합동 필살기 ----
   var viewer = document.querySelector('.ultimate-viewer');
